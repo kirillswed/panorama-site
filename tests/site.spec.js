@@ -218,3 +218,24 @@ test('раздел меню открывается под закреплённо
   const [h, bar] = [await heading.boundingBox(), await page.locator('.cats').boundingBox()];
   expect(h.y).toBeGreaterThanOrEqual(bar.y + bar.height);
 });
+
+test('палитра: пять вариантов, запоминается, прежний адрес работает', async ({ page }) => {
+  await page.goto('');
+  const paper = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const seen = new Set();
+  await page.locator('.tones summary').click();
+  for (const tone of ['1', '2', '3', '4', '5']) {
+    await page.locator(`.tones [value="${tone}"]`).check();
+    seen.add(await paper());
+  }
+  expect(seen.size).toBe(5);
+  await expect(page.locator('.tones summary')).toHaveText(/5\sиз\s5/);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.tones fieldset')).toBeHidden();
+  await page.goto('menu/');
+  expect(await paper()).toBe('rgb(235, 210, 168)');
+  await page.goto('teplyy/');
+  await expect(page.locator('h1')).toBeVisible();
+  expect(new URL(page.url()).pathname).not.toContain('teplyy');
+  expect(await paper()).toBe('rgb(250, 243, 232)');
+});

@@ -30,9 +30,7 @@ jobs:
       - run: node --test tests/unit.test.js
       - id: pages
         uses: actions/configure-pages@v6
-      - run: |
-          python -m panorama --url "$SITE_URL/"
-          python -m panorama --theme warm --out dist/teplyy --url "$SITE_URL/teplyy/"
+      - run: python -m panorama --url "$SITE_URL/"
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v5

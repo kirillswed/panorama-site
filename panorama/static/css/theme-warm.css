@@ -1,6 +1,0 @@
-/* Тёплый вариант: шоколад и карамель взяты с логотипа, фон светло-кремовый. */
-:root {
-  --paper: #FAF3E8; --field: #FFFCF6; --tint: #F0E2CE; --line: #DCC5A8; --land: #EBDCC6; --road: #FFFCF6;
-  --ink: #2B120C; --muted: #654A3D; --red: #7A1F24; --good: #28592F;
-  --dark: #3A140C; --dark-line: #6A3A28; --light: #FFF8EC; --glow: #E8B07E; --rule: #D49360;
-}

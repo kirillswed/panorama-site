@@ -30,16 +30,6 @@ class Page:
     description: str
 
 
-@dataclass(frozen=True)
-class Theme:
-    color: str
-    """Цвет строки браузера на телефоне, совпадает с шапкой."""
-    css: str = ""
-    """Файл с цветами поверх site.css; пусто для основного варианта."""
-
-
-THEMES = {"red": Theme("#000000"), "warm": Theme("#3A140C", "theme-warm.css")}
-
 PAGES = (
     Page("home.html", "", "Панорама: ресторан грузинской кухни в Сертолово", f"Хинкали, хачапури и шашлык на углях в Сертолово. Бронь стола, доставка и банкеты. Телефон {PHONE}."),
     Page("menu.html", "menu/", "Меню ресторана «Панорама» в Сертолово: блюда и цены", "Блюда с ценами и весом: супы, хачапури, хинкали, шашлык, пицца. Закажите доставку или самовывоз."),
@@ -56,7 +46,7 @@ PAGES = (
 NOT_FOUND = Page("404.html", "404.html", "Страница не найдена | «Панорама»", "Такой страницы нет.")
 
 
-def build(out: Path, site_url: str, today: date, theme: Theme) -> None:
+def build(out: Path, site_url: str, today: date) -> None:
     """Собрать сайт в папку out; прежнее содержимое папки заменяется."""
     full_menu = load_menu(PACKAGE / "content" / "menu.json")
     discounts, promos = load_offers(PACKAGE / "content" / "offers.json", full_menu, today)
@@ -70,7 +60,7 @@ def build(out: Path, site_url: str, today: date, theme: Theme) -> None:
     env = Environment(loader=FileSystemLoader(PACKAGE / "templates"), autoescape=True, undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     env.filters["rub"] = rub
     env.globals.update(
-        phone=PHONE, nav=NAV, menu=menu, discounts=discounts, promos=promos, site_url=site_url, theme=theme,
+        phone=PHONE, nav=NAV, menu=menu, discounts=discounts, promos=promos, site_url=site_url,
         dishes={d.id: d for s in menu for d in s.dishes}, schema=_menu_schema(menu),
     )
     for page in PAGES:
