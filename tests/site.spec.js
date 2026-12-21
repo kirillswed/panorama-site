@@ -2,7 +2,11 @@ import { expect, test } from '@playwright/test';
 
 const PAGES = ['', 'menu/', 'dostavka/', 'bankety/', 'afisha/', 'o-nas/', 'kontakty/', 'akcii/', 'zakaz/', 'politika/', 'usloviya/', '404.html'];
 const phone = info => ['iphone', 'android'].includes(info.project.name);
-const add = (page, id) => page.locator(`.dish[data-id="${id}"] .buy > .btn`).click();
+// Ждём загрузки фото: если уйти раньше, Firefox пишет в консоль об оборванной картинке.
+async function add(page, id) {
+  await page.locator(`.dish[data-id="${id}"] .buy > .btn`).click();
+  await page.waitForLoadState('networkidle');
+}
 const total = page => page.locator('.order-pay [data-cart-pay]');
 const text = s => new RegExp(s.replace(/ /g, '\\s'));
 
@@ -54,6 +58,7 @@ test('корзина: счётчик, переход, сохранение, пу
   await dish.getByRole('button', { name: 'Добавить ещё порцию' }).click();
   await expect(page.locator(phone(info) ? '.bar [data-cart-pay]' : '.cart [data-cart-pay]')).toHaveText(text('980 ₽'));
   await page.goto('');
+  if (!phone(info)) expect((await page.locator('#nav').boundingBox()).height).toBeLessThan(60);
   await page.locator(phone(info) ? '.bar .cart-link' : '.head .cart-link').click();
   await expect(total(page)).toHaveText(text('980 ₽'));
   const minus = page.locator('.item').getByRole('button', { name: 'Убрать одну порцию' });

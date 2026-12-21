@@ -72,13 +72,13 @@ button:active, .btn:active { opacity: .7 }
 .seg input:focus-visible + span { outline: 3px solid #fff; box-shadow: 0 0 0 6px #000 }
 
 .head { background: #000; color: #fff }
-.head .wrap { display: flex; align-items: center; gap: 12px 28px; padding-block: 12px }
+.head .wrap { display: flex; align-items: center; gap: 12px 20px; padding-block: 12px }
 .logo { flex: none }
 .logo img { width: 80px; height: 84px }
-.nav { display: flex; flex-wrap: wrap; gap: 0 24px; flex: 1 }
+.nav { display: flex; flex-wrap: wrap; gap: 0 18px; flex: 1 }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: none; text-underline-offset: 8px; text-decoration-thickness: 2px }
 .nav a[aria-current] { text-decoration-line: underline }
-.head-act { display: flex; align-items: center; gap: 12px 16px; flex: none }
+.head-act { display: flex; align-items: center; gap: 12px; flex: none }
 .tel { font-size: 20px; font-weight: 600; white-space: nowrap; text-decoration: none }
 .head .cart-link { gap: .4em }
 .burger { display: none; width: 48px; height: 48px; padding: 11px; border: 0; background: transparent; color: inherit }
@@ -244,7 +244,7 @@ div.way-body { flex-direction: column; gap: 14px; max-width: 540px }
 .brand { font-size: 24px }
 .legal { font-size: 15px }
 
-@media (max-width: 1180px) {
+@media (max-width: 1260px) {
   .head .wrap { flex-wrap: wrap }
   .nav { order: 3; flex: 1 1 100% }
   .head-act { margin-left: auto }
