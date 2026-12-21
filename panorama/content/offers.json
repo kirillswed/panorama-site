@@ -1,0 +1,32 @@
+{
+  "discounts": [
+    {
+      "title": "Хачапури дешевле на 15%",
+      "percent": 15,
+      "sections": [],
+      "dishes": [
+        "hachapuri-po-imeretinski",
+        "hachapuri-po-adzharski",
+        "hachapuri-po-megrelski",
+        "hachapuri-s-zelenyu",
+        "hachapuri-po-adzharski-s-lososem",
+        "hachapuri-po-adzharski-s-krevetkami"
+      ],
+      "starts": null,
+      "ends": null
+    },
+    {
+      "title": "Шашлык ассорти дешевле на 10%",
+      "percent": 10,
+      "sections": [],
+      "dishes": ["shashlyk-assorti"],
+      "starts": null,
+      "ends": null
+    }
+  ],
+  "promos": [
+    { "code": "PANORAMA10", "kind": "percent", "value": 10, "min_sum": 1500, "starts": null, "ends": null },
+    { "code": "GOSTI300", "kind": "amount", "value": 300, "min_sum": 3000, "starts": null, "ends": null },
+    { "code": "DOSTAVKA", "kind": "delivery", "value": 0, "min_sum": 2000, "starts": null, "ends": null }
+  ]
+}

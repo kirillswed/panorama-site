@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_ui.html" import gap, field, consent, buy, map, line_template %}
+{% block body_class %}page-order{% endblock %}
+{% block head %}<script type="module" src="{{ root }}js/checkout.js"></script>{% endblock %}
+{% block main %}
+<div class="wrap intro"><nav class="crumbs" aria-label="Вы здесь"><a href="{{ root }}menu/">Вернуться в меню</a></nav><h1>Оформление заказа</h1></div>
+<section class="wrap blank" id="empty" hidden><p class="lead">В заказе пока пусто.</p><a class="btn" href="{{ root }}menu/">Выбрать блюда</a></section>
+<section class="wrap blank" id="done" hidden tabindex="-1"><h2 data-title></h2><p class="lead">Готовим ваш заказ. <span data-pay-line></span></p><p class="if-courier">Привезём за {{ gap("минуты") }}. Курьер позвонит, когда будет подъезжать.</p><p class="if-pickup">Можно забрать через {{ gap("минуты") }}: Сертолово, {{ gap("улица и дом") }}.</p><p class="note">Это тестовая версия: в ресторан заказ не ушёл.</p><a class="btn line" href="{{ root }}menu/">Вернуться в меню</a></section>
+<form class="wrap order" id="order" novalidate data-how="courier" data-pay="cash" hidden>
+<section class="panel order-list"><h2>Ваш заказ</h2><ul class="lines"></ul><div class="extras"><strong>Добавить к заказу</strong>{% for id in ["satsebeli", "lavash"] %}<div class="extra"><span>{{ dishes[id].name }}, {{ dishes[id].price|rub }}</span>{{ buy(id, "Добавить") }}</div>{% endfor %}</div></section>
+<div class="order-form">
+<fieldset><legend>Как получить</legend><div class="seg"><label><input type="radio" name="how" value="courier" checked><span>Доставка</span></label><label><input type="radio" name="how" value="pickup"><span>Заберу сам</span></label></div>
+<div class="if-courier"><div class="stack">{{ field("adr", "Улица и дом", "text", "Начните вводить адрес", 'autocomplete="street-address"') }}<div class="grid3">{{ field("kv", "Квартира", extra='inputmode="numeric"') }}{{ field("pod", "Подъезд", extra='inputmode="numeric"') }}{{ field("et", "Этаж", extra='inputmode="numeric"') }}</div>{{ map("Место для Яндекс Карты: зона доставки") }}</div></div>
+<p class="if-pickup panel">Сертолово, {{ gap("улица и дом") }}. Заказ будет готов через {{ gap("минуты") }}.</p></fieldset>
+<fieldset><legend>Кому и когда</legend><div class="grid3">{{ field("name", "Имя", extra='autocomplete="name"') }}{{ field("tel", "Телефон", "tel", "+7", 'autocomplete="tel"') }}{{ field("time", "Время", "text", "Как можно скорее") }}</div>{{ field("note", "Комментарий для кухни или курьера, если нужно") }}</fieldset>
+<fieldset><legend>Как оплатить</legend><div class="ways">
+<div class="way"><label><input type="radio" name="pay" value="cash" checked><span>Наличными <span class="if-courier">при встрече</span><span class="if-pickup">в ресторане</span></span></label><div class="way-body" data-for="cash"><p>С какой суммы подготовить сдачу?</p><div class="seg small" id="change"></div></div></div>
+<div class="way"><label><input type="radio" name="pay" value="door"><span>Картой <span class="if-courier">при встрече</span><span class="if-pickup">в ресторане</span></span></label><p class="way-body" data-for="door"><span class="if-courier">Курьер привезёт терминал. </span>Подойдёт карта или телефон с бесконтактной оплатой.</p></div>
+<div class="way"><label><input type="radio" name="pay" value="site"><span>Картой на сайте</span></label><div class="way-body" data-for="site"><p class="testcard">Не вводите настоящую карту, это тестовая версия. Подойдёт номер 0000 0000 0000 0000, срок 12/30, код 000.</p>{{ field("num", "Номер карты", "text", "0000 0000 0000 0000", 'inputmode="numeric" autocomplete="off" maxlength="23"') }}<div class="grid2">{{ field("exp", "Срок", "text", "ММ/ГГ", 'inputmode="numeric" autocomplete="off" maxlength="5"') }}{{ field("cvc", "Код с оборота", "text", "000", 'inputmode="numeric" autocomplete="off" maxlength="3"') }}</div><p class="note">Данные карты получает банк, ресторан их не видит.</p></div></div>
+</div></fieldset>
+</div>
+<section class="panel order-pay" aria-label="Итог"><div class="promo-form"><label class="field" for="promo">Промокод<input id="promo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"></label><button type="button" class="btn line" id="promo-apply">Применить</button></div><p id="promo-said" role="status" hidden></p>
+<p class="sum"><span>Блюда</span><span data-before></span></p><p class="sum good" data-row="saved" hidden><span>Скидка на блюда</span><span data-value></span></p><p class="sum good" data-row="promo" hidden><span>Промокод <b data-code></b></span><span data-value></span></p>
+<p class="sum if-courier"><span>Доставка</span><span data-paid>{{ gap("сумма по адресу") }}</span><span class="good" data-free hidden>Бесплатно</span></p>
+<p class="sum total"><strong>Итого</strong><strong data-cart-pay></strong></p>
+{{ consent(root) }}<p class="alert" role="alert" hidden></p><button class="btn" id="submit">Подтвердить заказ</button></section>
+</form>
+{{ line_template() }}
+{% endblock %}
+{% block bar %}{% endblock %}

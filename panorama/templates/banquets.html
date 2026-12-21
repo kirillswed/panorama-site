@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_ui.html" import gap, field, consent, band %}
+{% block head %}<script type="module" src="{{ root }}js/forms.js"></script>{% endblock %}
+{% block main %}
+{{ band(root, "Банкеты", "Банкетный зал в Сертолово", "Свадьбы, юбилеи, дни рождения и корпоративы. В зале есть сцена, микрофон, колонки и пульт.", "stage", "Сцена банкетного зала: золотая стена, микрофон и колонки", "center 22%") }}
+<section class="sec wrap"><dl class="facts"><div><dt>Гостей за столами</dt><dd>до {{ gap("число") }}</dd></div><div><dt>Банкет на одного гостя</dt><dd>от {{ gap("сумма") }}</dd></div><div><dt>Предоплата</dt><dd>{{ gap("условия") }}</dd></div><div><dt>Свои напитки и торт</dt><dd>{{ gap("условия") }}</dd></div></dl></section>
+<section class="tint"><div class="sec wrap"><h2>Банкетное меню</h2><p class="text">Подберём блюда под число гостей и бюджет. Готовые наборы: {{ gap("состав и цены от ресторана") }}</p><div class="trio">
+{% for id, name, text in [("satsivi-iz-kuritsy", "Закуски", "Сациви, рулетики из баклажанов, сулугуни, свежие овощи"), ("shashlyk-assorti", "Горячее с углей", "Шашлык ассорти на компанию, люля-кебаб, корейка ягнёнка"), ("hachapuri-po-imeretinski", "Выпечка", "Хачапури по-имеретински и по-мегрельски, лаваш")] %}
+<figure><img src="{{ root }}img/menu/{{ id }}.webp" alt="{{ dishes[id].name }}" loading="lazy"><figcaption><strong>{{ name }}</strong><br><span class="muted">{{ text }}</span></figcaption></figure>
+{% endfor %}</div></div></section>
+<section class="sec wrap ask"><div><h2>Рассчитать банкет</h2><p>Оставьте телефон. Перезвоним, уточним детали и назовём цену.</p><p>Удобнее поговорить сразу?<br><a class="bigtel" href="tel:{{ phone|replace(' ', '')|replace('-', '') }}">{{ phone }}</a></p></div>
+<form class="panel stack" data-request novalidate><div class="grid2">{{ field("b-name", "Имя", extra='autocomplete="name"') }}{{ field("b-tel", "Телефон", "tel", "+7", 'autocomplete="tel"') }}{{ field("b-date", "Дата", "date") }}{{ field("b-num", "Сколько гостей", "number", "Например, 30", 'min="1" inputmode="numeric"') }}</div>{{ field("b-type", "Какой праздник", "text", "Свадьба, юбилей, корпоратив") }}{{ consent(root) }}<p class="alert" role="alert" hidden></p><p role="status" data-sent hidden><strong>Заявка принята.</strong> Перезвоним и всё подтвердим. Это тестовая версия: в ресторан заявка не ушла.</p><button class="btn">Рассчитать банкет</button></form></section>
+{% endblock %}

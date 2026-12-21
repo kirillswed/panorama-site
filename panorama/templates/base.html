@@ -1,0 +1,55 @@
+{% from "_ui.html" import gap %}
+{% set tel = phone|replace(" ", "")|replace("-", "") %}
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+{# Тестовая версия: поисковикам её показывать рано. Перед запуском строку убрать. #}
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ site_url }}{{ page.path }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:image" content="{{ site_url }}img/share.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="{{ root }}img/icon.png">
+<link rel="apple-touch-icon" href="{{ root }}img/icon.png">
+<link rel="preload" href="{{ root }}fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}fonts/piazzolla-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}css/fonts.css">
+<link rel="stylesheet" href="{{ root }}css/site.css">
+<script type="module" src="{{ root }}js/app.js"></script>
+{% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">К содержанию</a>
+<p class="demo">Тестовая версия: заказы и заявки никуда не уходят, деньги не списываются.</p>
+<header class="head"><div class="wrap">
+<a class="logo" href="{{ root }}" aria-label="Панорама, на главную"><img src="{{ root }}img/logo.webp" alt="" width="80" height="84"></a>
+<nav id="nav" class="nav" aria-label="Основное меню">
+{% for path, name in nav %}
+<a href="{{ root }}{{ path }}"{% if path == page.path %} aria-current="page"{% endif %}>{{ name }}</a>
+{% endfor %}
+</nav>
+<div class="head-act"><a class="tel" href="tel:{{ tel }}">{{ phone }}</a>
+<a class="btn small line white cart-link" href="{{ root }}zakaz/" hidden>Корзина <span data-cart-pay></span></a>
+<a class="btn small book-link" href="{{ root }}kontakty/#bron">Забронировать стол</a>
+<button type="button" class="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню сайта"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path class="open" d="M3 6h18M3 12h18M3 18h18"/><path class="close" d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+</div></header>
+<main id="main">{% block main %}{% endblock %}</main>
+<footer class="foot"><div class="wrap">
+<div><strong class="brand">Панорама</strong><span>Ресторан грузинской кухни</span><span>Сертолово, {{ gap("улица и дом") }}</span><span>Открыто {{ gap("часы работы") }}</span></div>
+<div>{% for path, name in nav %}<a href="{{ root }}{{ path }}">{{ name }}</a>{% endfor %}<a href="{{ root }}akcii/">Акции</a></div>
+<div><a class="tel" href="tel:{{ tel }}">{{ phone }}</a><span>ВКонтакте, Телеграм, Инстаграм*: {{ gap("ссылки") }}</span></div>
+<div class="legal"><span>{{ gap("Наименование юрлица, ИНН, ОГРН, адрес") }}</span><a href="{{ root }}politika/">Политика обработки персональных данных</a><a href="{{ root }}usloviya/">Условия доставки и оплаты</a><span>* Принадлежит Meta, признанной в РФ экстремистской и запрещённой.</span></div>
+</div></footer>
+{% block bar %}
+<nav class="bar" aria-label="Быстрые действия"><span class="quick"><a class="btn small line" href="tel:{{ tel }}">Позвонить</a><a class="btn small" href="{{ root }}menu/">Заказать</a><a class="btn small line" href="{{ root }}kontakty/#bron">Бронь</a></span><a class="btn cart-link" href="{{ root }}zakaz/" hidden><span>Корзина</span><span data-cart-pay></span></a></nav>
+{% endblock %}
+<p class="sr" role="status" id="said"></p>
+</body>
+</html>

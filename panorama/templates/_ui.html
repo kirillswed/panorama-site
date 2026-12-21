@@ -1,0 +1,36 @@
+{# Общие куски. gap: место, для которого ещё нет данных от ресторана. #}
+{% macro gap(text) %}<span class="gap">{{ text }}</span>{% endmacro %}
+
+{% macro field(id, label, type="text", hint="", extra="") %}
+<label class="field" for="{{ id }}">{{ label }}<input id="{{ id }}" name="{{ id }}" type="{{ type }}" placeholder="{{ hint }}" {{ extra|safe }}></label>
+{% endmacro %}
+
+{% macro consent(root) %}
+<label class="consent"><input type="checkbox" name="agree"><span>Даю согласие на обработку персональных данных. <a href="{{ root }}politika/">Политика обработки</a></span></label>
+{% endmacro %}
+
+{% macro stepper() %}
+<span class="stepper" hidden><button type="button" data-step="-1" aria-label="Убрать одну порцию">−</button><output>0</output><button type="button" data-step="1" aria-label="Добавить ещё порцию">+</button></span>
+{% endmacro %}
+
+{# Кнопка «В корзину», которая после нажатия сменяется счётчиком. #}
+{% macro buy(id, label="В корзину") %}
+<span class="buy" data-dish="{{ id }}"><button type="button" class="btn small line accent" data-step="1">{{ label }}</button>{{ stepper() }}</span>
+{% endmacro %}
+
+{% macro price(dish) %}
+<strong class="price">{% if dish.old_price %}<s><span class="sr">Цена без скидки </span>{{ dish.old_price|rub }}</s> {% endif %}<span>{{ dish.price|rub }}</span></strong>
+{% endmacro %}
+
+{# Строка корзины: её заполняет cart.js. #}
+{% macro line_template() %}
+<template id="line"><li class="item"><span class="item-name"></span><span class="item-row"><span class="buy">{{ stepper() }}</span><strong class="price"></strong></span></li></template>
+{% endmacro %}
+
+{% macro map(label, zone=True) %}
+<div class="map"><svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{{ label }}"><g stroke="#fff" fill="none" stroke-width="14"><path d="M-20 330 C160 290 280 260 400 230 S660 130 830 90"/><path d="M330 -20 C350 120 390 200 400 230 S470 380 520 480" stroke-width="10"/><path d="M60 -20 C120 130 130 320 90 480" stroke-width="7"/><path d="M640 -20 C620 160 680 300 720 480" stroke-width="7"/><path d="M-20 110 C200 90 520 330 830 330" stroke-width="7"/></g>{% if zone %}<circle cx="400" cy="230" r="170" fill="#8C1D2F" fill-opacity=".16" stroke="#8C1D2F" stroke-width="3"/>{% endif %}<path d="M400 232 c-16 -22 -24 -32 -24 -46 a24 24 0 0 1 48 0 c0 14 -8 24 -24 46z"/><circle cx="400" cy="186" r="9" fill="#fff"/></svg><span class="gap">{{ label }}</span></div>
+{% endmacro %}
+
+{% macro band(root, name, title, lead, img, alt, pos="center") %}
+<section class="cut"><img src="{{ root }}img/{{ img }}.webp" alt="{{ alt }}" style="object-position: {{ pos }}"><div class="wrap"><div class="cut-text"><nav class="crumbs" aria-label="Вы здесь"><a href="{{ root }}">Главная</a> / {{ name }}</nav><h1>{{ title }}</h1><p class="lead">{{ lead }}</p></div></div></section>
+{% endmacro %}

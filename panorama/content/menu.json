@@ -1,0 +1,671 @@
+[
+  {
+    "id": "salaty",
+    "name": "Салаты и холодные закуски",
+    "dishes": [
+      {
+        "id": "teplyy-salat-s-tsyplenkom",
+        "name": "Тёплый салат с цыплёнком",
+        "price": 480,
+        "weight": "280 г",
+        "photo": true
+      },
+      {
+        "id": "teplyy-salat-s-govyadinoy",
+        "name": "Тёплый салат с говядиной",
+        "price": 560,
+        "weight": "280 г",
+        "photo": true
+      },
+      {
+        "id": "teplyy-salat-s-moreproduktami",
+        "name": "Тёплый салат с морепродуктами",
+        "price": 680,
+        "weight": "280 г",
+        "photo": true
+      },
+      {
+        "id": "salat-tsezar-s-kurinoy-grudkoy",
+        "name": "Салат «Цезарь» с куриной грудкой",
+        "price": 500,
+        "weight": "280 г",
+        "photo": true
+      },
+      {
+        "id": "grecheskiy-salat",
+        "name": "Греческий салат",
+        "price": 450,
+        "weight": "200 г",
+        "photo": true
+      },
+      {
+        "id": "salat-s-hrustyaschimi-baklazhanami",
+        "name": "Салат с хрустящими баклажанами",
+        "price": 580,
+        "weight": "200 г",
+        "description": "Сливочный сыр, томаты, сладкий перец чили",
+        "photo": true
+      },
+      {
+        "id": "ruletiki-iz-baklazhanov-s-gretskimi-orehami",
+        "name": "Рулетики из баклажанов с грецкими орехами",
+        "price": 420,
+        "weight": "150 г",
+        "photo": true
+      },
+      {
+        "id": "satsivi-iz-kuritsy",
+        "name": "Сациви из курицы",
+        "price": 450,
+        "weight": "100/150 г",
+        "description": "Куриное филе под пряным соусом из грецкого ореха",
+        "photo": true
+      },
+      {
+        "id": "svezhie-ovoschi",
+        "name": "Свежие овощи",
+        "price": 380,
+        "weight": "200 г",
+        "description": "Помидоры, огурцы, паприка, редиска, зелень, перец чили",
+        "photo": true
+      },
+      {
+        "id": "svezhaya-zelen",
+        "name": "Свежая зелень",
+        "price": 350,
+        "weight": "100 г",
+        "description": "Укроп, кинза, петрушка",
+        "photo": true
+      },
+      {
+        "id": "salat-po-gruzinski-s-gretskimi-orehami",
+        "name": "Салат по-грузински с грецкими орехами",
+        "price": 450,
+        "weight": "200 г",
+        "description": "Помидоры, огурцы, зелень, грецкий орех, перец чили",
+        "photo": true
+      },
+      {
+        "id": "syr-suluguni",
+        "name": "Сыр сулугуни",
+        "price": 580,
+        "weight": "150 г",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "id": "supy",
+    "name": "Супы",
+    "dishes": [
+      {
+        "id": "harcho",
+        "name": "Харчо",
+        "price": 490,
+        "weight": "100/250 г",
+        "description": "Говядина, рис, зелень и кавказские специи",
+        "photo": true
+      },
+      {
+        "id": "chanahi",
+        "name": "Чанахи",
+        "price": 550,
+        "weight": "100/300 г",
+        "description": "Баранина, паприка, картофель и баклажаны, томлёные в горшочке",
+        "photo": true
+      },
+      {
+        "id": "chashushuli-iz-telyatiny",
+        "name": "Чашушули из телятины",
+        "price": 500,
+        "weight": "250 г",
+        "description": "Телятина, тушенная с овощами и кавказскими специями",
+        "photo": true
+      },
+      {
+        "id": "solyanka-myasnaya-po-gruzinski",
+        "name": "Солянка мясная по-грузински",
+        "price": 580,
+        "weight": "200/200 г",
+        "description": "Говяжья грудинка, томаты, солёные огурцы",
+        "photo": true
+      },
+      {
+        "id": "kurinyy-sup-lapsha",
+        "name": "Куриный суп-лапша",
+        "price": 380,
+        "weight": "350 г",
+        "photo": true
+      },
+      {
+        "id": "krem-sup-iz-lososya",
+        "name": "Крем-суп из лосося",
+        "price": 500,
+        "weight": "380 г",
+        "photo": true
+      },
+      {
+        "id": "solyanka-bogataya",
+        "name": "Солянка богатая",
+        "price": 490,
+        "weight": "400 г",
+        "photo": true
+      },
+      {
+        "id": "syrnyy-krem-sup",
+        "name": "Сырный крем-суп",
+        "price": 450,
+        "weight": "380 г",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "id": "vypechka",
+    "name": "Выпечка",
+    "dishes": [
+      {
+        "id": "hachapuri-po-imeretinski",
+        "name": "Хачапури по-имеретински",
+        "price": 580,
+        "weight": "400 г",
+        "description": "Закрытый пирог с двумя видами сыра",
+        "photo": true
+      },
+      {
+        "id": "hachapuri-po-adzharski",
+        "name": "Хачапури по-аджарски",
+        "price": 550,
+        "weight": "300 г",
+        "description": "Лодочка с сулугуни, яйцом и сливочным маслом",
+        "photo": true
+      },
+      {
+        "id": "hachapuri-po-megrelski",
+        "name": "Хачапури по-мегрельски",
+        "price": 600,
+        "weight": "400 г",
+        "photo": true
+      },
+      {
+        "id": "hachapuri-s-zelenyu",
+        "name": "Хачапури с зеленью",
+        "price": 650,
+        "weight": "400 г",
+        "photo": true
+      },
+      {
+        "id": "hachapuri-po-adzharski-s-lososem",
+        "name": "Хачапури по-аджарски с лососем",
+        "price": 750,
+        "weight": "300 г",
+        "photo": true
+      },
+      {
+        "id": "hachapuri-po-adzharski-s-krevetkami",
+        "name": "Хачапури по-аджарски с креветками",
+        "price": 750,
+        "weight": "300 г",
+        "photo": true
+      },
+      {
+        "id": "lavash",
+        "name": "Лаваш",
+        "price": 120,
+        "weight": "100 г",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "id": "pitstsa",
+    "name": "Пицца",
+    "dishes": [
+      {
+        "id": "pitstsa-s-tsyplenkom",
+        "name": "Пицца с цыплёнком",
+        "price": 950,
+        "weight": "450 г",
+        "description": "Филе курицы, моцарелла, томаты, паприка",
+        "photo": true
+      },
+      {
+        "id": "pitstsa-s-govyazhey-vyrezkoy",
+        "name": "Пицца с говяжьей вырезкой",
+        "price": 1000,
+        "weight": "450 г",
+        "description": "Томаты, базилик, моцарелла",
+        "photo": true
+      },
+      {
+        "id": "pitstsa-slivochnaya-s-moreproduktami",
+        "name": "Пицца сливочная с морепродуктами",
+        "price": 1400,
+        "weight": "480 г",
+        "description": "Мидии, креветки, кальмар, лосось, шампиньоны, моцарелла, сливки",
+        "photo": true
+      },
+      {
+        "id": "pitstsa-slivochnaya-s-tsyplenkom",
+        "name": "Пицца сливочная с цыплёнком",
+        "price": 980,
+        "weight": "480 г",
+        "description": "Филе курицы, шампиньоны, паприка, моцарелла, сливки",
+        "photo": true
+      },
+      {
+        "id": "pitstsa-slivochnaya-s-govyazhey-vyrezkoy",
+        "name": "Пицца сливочная с говяжьей вырезкой",
+        "price": 1100,
+        "weight": "480 г",
+        "description": "Говяжья вырезка, шампиньоны, паприка, моцарелла, сливки",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "id": "goryachee",
+    "name": "Горячие блюда",
+    "dishes": [
+      {
+        "id": "hinkali",
+        "name": "Хинкали",
+        "price": 120,
+        "weight": "1 шт., 80 г",
+        "description": "Свинина и говядина, кинза",
+        "photo": true
+      },
+      {
+        "id": "hinkali-iz-baraniny",
+        "name": "Хинкали из баранины",
+        "price": 130,
+        "weight": "1 шт., 80 г",
+        "photo": true
+      },
+      {
+        "id": "chahohbili-iz-kuritsy",
+        "name": "Чахохбили из курицы",
+        "price": 500,
+        "weight": "250 г",
+        "description": "Курица с томатами, паприкой, специями и зеленью",
+        "photo": true
+      },
+      {
+        "id": "dolma",
+        "name": "Долма",
+        "price": 550,
+        "weight": "200 г",
+        "description": "Рубленая свинина и говядина, соус тар-тар",
+        "photo": true
+      },
+      {
+        "id": "odzhahuri-iz-svininy",
+        "name": "Оджахури из свинины",
+        "price": 600,
+        "weight": "150/150 г",
+        "description": "Свинина, обжаренная с луком и картофелем",
+        "photo": true
+      },
+      {
+        "id": "befstroganov-iz-govyadiny",
+        "name": "Бефстроганов из говядины",
+        "price": 700,
+        "weight": "300 г",
+        "description": "С картофельным пюре",
+        "photo": true
+      },
+      {
+        "id": "midii-pod-slivochno-gribnym-sousom",
+        "name": "Мидии под сливочно-грибным соусом",
+        "price": 950,
+        "weight": "380 г",
+        "photo": true
+      },
+      {
+        "id": "krevetki-tempura",
+        "name": "Креветки темпура",
+        "price": 600,
+        "weight": "5 шт.",
+        "photo": true
+      },
+      {
+        "id": "kuritsa-kari",
+        "name": "Курица кари",
+        "price": 550,
+        "weight": "250 г",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "id": "ugli",
+    "name": "Блюда на углях",
+    "dishes": [
+      {
+        "id": "shashlyk-iz-svinoy-shei",
+        "name": "Шашлык из свиной шеи",
+        "price": 680,
+        "weight": "250/70/50 г",
+        "photo": true
+      },
+      {
+        "id": "shashlyk-iz-svinyh-rebryshek",
+        "name": "Шашлык из свиных рёбрышек",
+        "price": 580,
+        "weight": "180/70/50 г",
+        "photo": true
+      },
+      {
+        "id": "shashlyk-iz-telyachey-vyrezki",
+        "name": "Шашлык из телячьей вырезки",
+        "price": 970,
+        "weight": "180/70/50 г",
+        "photo": true
+      },
+      {
+        "id": "shashlyk-iz-koreyki-yagnenka",
+        "name": "Шашлык из корейки ягнёнка",
+        "price": 980,
+        "weight": "200/70/50 г",
+        "photo": true
+      },
+      {
+        "id": "shashlyk-iz-kurinogo-file",
+        "name": "Шашлык из куриного филе",
+        "price": 600,
+        "weight": "200/70/50 г",
+        "photo": true
+      },
+      {
+        "id": "shashlyk-iz-kurinogo-bedra",
+        "name": "Шашлык из куриного бедра",
+        "price": 630,
+        "weight": "200/70/50 г",
+        "photo": true
+      },
+      {
+        "id": "shashlyk-iz-kurinyh-krylev",
+        "name": "Шашлык из куриных крыльев",
+        "price": 600,
+        "weight": "150/70/50 г",
+        "photo": true
+      },
+      {
+        "id": "shashlyk-iz-indeyki",
+        "name": "Шашлык из индейки",
+        "price": 700,
+        "weight": "200/70/50 г",
+        "photo": true
+      },
+      {
+        "id": "lyulya-kebab-iz-govyadiny",
+        "name": "Люля-кебаб из говядины",
+        "price": 650,
+        "weight": "170/70/50 г",
+        "photo": true
+      },
+      {
+        "id": "lyulya-kebab-iz-baraniny",
+        "name": "Люля-кебаб из баранины",
+        "price": 650,
+        "weight": "170/70/50 г",
+        "photo": true
+      },
+      {
+        "id": "shashlyk-assorti",
+        "name": "Шашлык ассорти",
+        "price": 3400,
+        "weight": "800/200 г",
+        "description": "Баранина на косточке, свиная шея, телятина, куриное филе, люля-кебаб",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "id": "gril",
+    "name": "Гриль",
+    "dishes": [
+      {
+        "id": "norvezhskaya-semga-na-grile",
+        "name": "Норвежская сёмга на гриле",
+        "price": 1250,
+        "weight": "250 г",
+        "photo": true
+      },
+      {
+        "id": "govyazhya-vyrezka-na-grile",
+        "name": "Говяжья вырезка на гриле",
+        "price": 880,
+        "weight": "200 г",
+        "photo": true
+      },
+      {
+        "id": "tigrovaya-krevetka-na-grile",
+        "name": "Тигровая креветка на гриле",
+        "price": 600,
+        "weight": "150 г",
+        "photo": true
+      },
+      {
+        "id": "dorado-na-grile",
+        "name": "Дорадо на гриле",
+        "price": 1300,
+        "weight": "250 г",
+        "photo": true
+      },
+      {
+        "id": "svinoy-tomagavk",
+        "name": "Свиной томагавк",
+        "price": 680,
+        "weight": "250 г",
+        "photo": true
+      },
+      {
+        "id": "steyk-ribay",
+        "name": "Стейк рибай",
+        "price": 1800,
+        "weight": "300/50 г",
+        "photo": true
+      },
+      {
+        "id": "steyk-nyu-york",
+        "name": "Стейк Нью-Йорк",
+        "price": 1500,
+        "weight": "250 г",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "id": "zakuski",
+    "name": "Закуски к пиву",
+    "dishes": [
+      {
+        "id": "lukovye-koltsa-v-panirovke",
+        "name": "Луковые кольца в панировке",
+        "price": 220,
+        "weight": "150 г",
+        "photo": true
+      },
+      {
+        "id": "rzhanye-grenki-s-parmezanom",
+        "name": "Ржаные гренки с пармезаном",
+        "price": 220,
+        "weight": "100 г",
+        "photo": true
+      },
+      {
+        "id": "koltsa-kalmara-v-panirovke",
+        "name": "Кольца кальмара в панировке",
+        "price": 450,
+        "weight": "120 г",
+        "photo": true
+      },
+      {
+        "id": "syrnye-palochki-s-brusnichnym-sousom",
+        "name": "Сырные палочки с брусничным соусом",
+        "price": 350,
+        "weight": "150 г",
+        "photo": true
+      },
+      {
+        "id": "krylyshki-v-chesnochnom-souse-vo-frityure",
+        "name": "Крылышки в чесночном соусе во фритюре",
+        "price": 550,
+        "weight": "220 г",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "id": "garniry",
+    "name": "Гарниры",
+    "dishes": [
+      {
+        "id": "kartofel-po-derevenski",
+        "name": "Картофель по-деревенски",
+        "price": 220,
+        "weight": "120 г",
+        "photo": true
+      },
+      {
+        "id": "kartofel-fri",
+        "name": "Картофель фри",
+        "price": 200,
+        "weight": "100 г",
+        "photo": true
+      },
+      {
+        "id": "kartofel-zharenyy-s-gribami",
+        "name": "Картофель жареный с грибами",
+        "price": 350,
+        "weight": "120 г",
+        "photo": true
+      },
+      {
+        "id": "otvarnoy-kartofel",
+        "name": "Отварной картофель",
+        "price": 180,
+        "weight": "100 г",
+        "photo": true
+      },
+      {
+        "id": "ovoschi-gril",
+        "name": "Овощи-гриль",
+        "price": 320,
+        "weight": "100 г",
+        "photo": true
+      },
+      {
+        "id": "shampinony-na-mangale",
+        "name": "Шампиньоны на мангале",
+        "price": 450,
+        "weight": "100 г",
+        "photo": true
+      },
+      {
+        "id": "batat-fri",
+        "name": "Батат фри",
+        "price": 350,
+        "weight": "100 г",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "id": "sousy",
+    "name": "Соусы",
+    "dishes": [
+      {
+        "id": "satsebeli",
+        "name": "Сацебели",
+        "price": 50,
+        "weight": "50 г",
+        "photo": true
+      },
+      {
+        "id": "narsharab",
+        "name": "Наршараб",
+        "price": 70,
+        "weight": "20 г",
+        "photo": true
+      },
+      {
+        "id": "smetana",
+        "name": "Сметана",
+        "price": 50,
+        "weight": "50 г",
+        "photo": true
+      },
+      {
+        "id": "mayonez",
+        "name": "Майонез",
+        "price": 50,
+        "weight": "50 г",
+        "photo": true
+      },
+      {
+        "id": "sous-syrnyy",
+        "name": "Соус сырный",
+        "price": 70,
+        "weight": "50 г",
+        "photo": true
+      },
+      {
+        "id": "chesnochnyy-sous",
+        "name": "Чесночный соус",
+        "price": 50,
+        "weight": "50 г",
+        "photo": true
+      },
+      {
+        "id": "sous-tar-tar",
+        "name": "Соус тар-тар",
+        "price": 70,
+        "weight": "50 г",
+        "photo": true
+      },
+      {
+        "id": "sous-tsezar",
+        "name": "Соус цезарь",
+        "price": 70,
+        "weight": "50 г",
+        "photo": true
+      }
+    ]
+  },
+  {
+    "id": "detskoe",
+    "name": "Детское меню",
+    "dishes": [
+      {
+        "id": "banany-tempura-s-morozhenym",
+        "name": "Бананы темпура с мороженым",
+        "price": 380,
+        "weight": "150 г",
+        "photo": true
+      },
+      {
+        "id": "kurinye-stripsy-s-kartoshechkoy-fri",
+        "name": "Куриные стрипсы с картошечкой фри",
+        "price": 280,
+        "weight": "170 г",
+        "photo": true
+      },
+      {
+        "id": "supchik-s-frikadelkami-iz-indeyki",
+        "name": "Супчик с фрикадельками из индейки",
+        "price": 270,
+        "weight": "220 г",
+        "photo": true
+      },
+      {
+        "id": "ovoschnye-dolki",
+        "name": "Овощные дольки",
+        "price": 250,
+        "weight": "100 г",
+        "photo": true
+      }
+    ]
+  }
+]

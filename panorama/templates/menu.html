@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_ui.html" import gap, buy, price, line_template %}
+{% block body_class %}page-menu{% endblock %}
+{% block head %}
+<script type="module" src="{{ root }}js/menu.js"></script>
+<script type="application/ld+json">{{ schema|tojson }}</script>
+{% endblock %}
+{% block main %}
+<div class="wrap intro"><nav class="crumbs" aria-label="Вы здесь"><a href="{{ root }}">Главная</a> / Меню</nav><h1>Меню ресторана «Панорама»</h1><p class="lead">Нажмите «В корзину», и блюдо появится в вашем заказе. Доставка по Сертолово или самовывоз.</p></div>
+<nav class="cats" aria-label="Разделы меню"><div class="wrap">{% for s in menu %}<a href="#{{ s.id }}">{{ s.name }}</a>{% endfor %}</div></nav>
+<div class="wrap with-aside">
+<div class="sections">
+{% for s in menu %}
+<section id="{{ s.id }}"><h2>{{ s.name }}</h2><div class="dishes">
+{% for d in s.dishes|sort(attribute="photo", reverse=True) %}
+<article class="dish" data-id="{{ d.id }}">
+{% if d.photo %}<button type="button" class="dish-photo" data-open tabindex="-1" aria-hidden="true"><img src="{{ root }}img/menu/{{ d.id }}.webp" alt="" loading="lazy">{% if d.old_price %}<span class="off">Скидка</span>{% endif %}</button>{% endif %}
+<div class="dish-text"><h3><button type="button" data-open aria-haspopup="dialog">{{ d.name }}</button></h3><p>{{ d.weight }}{% if d.description %}. {{ d.description }}{% endif %}</p><div class="dish-buy">{{ price(d) }}{{ buy(d.id) }}</div></div>
+</article>
+{% endfor %}
+</div></section>
+{% endfor %}
+<p class="note">Калорийность, белки, жиры и углеводы: {{ gap("данные от ресторана для каждого блюда") }}</p>
+</div>
+<aside class="panel cart" aria-label="Ваш заказ"><h2>Ваш заказ</h2><p data-empty>Здесь появятся блюда, которые вы выберете.</p><ul class="lines"></ul>
+<div class="stack" data-filled hidden><p class="sum good" data-row="saved" hidden><span>Скидка на блюда</span><span data-value></span></p><p class="sum good" data-row="promo" hidden><span>Промокод <b data-code></b></span><span data-value></span></p><p class="sum total"><strong>Итого</strong><strong data-cart-pay></strong></p><a class="btn" href="{{ root }}zakaz/">Оформить заказ</a></div>
+<p class="note">Доставка: {{ gap("стоимость") }}<br>Минимальный заказ: {{ gap("сумма") }}<br>Привезём за {{ gap("время") }}</p></aside>
+</div>
+<dialog id="dish" aria-labelledby="dish-name"><button type="button" class="dialog-close" aria-label="Закрыть">×</button><img alt=""><div class="dialog-text"><h2 id="dish-name"></h2><p data-info></p><p class="note">КБЖУ и аллергены: {{ gap("от ресторана") }}</p><div class="dish-buy"><span data-price></span>{{ buy("") }}</div>
+<h3>Добавить к блюду</h3>{% for id in ["satsebeli", "lavash"] %}<div class="extra"><span>{{ dishes[id].name }}, {{ dishes[id].price|rub }}</span>{{ buy(id, "Добавить") }}</div>{% endfor %}</div></dialog>
+{{ line_template() }}
+{% endblock %}

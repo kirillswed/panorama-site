@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "_ui.html" import gap, band %}
+{% block main %}
+{{ band(root, "О нас", "О ресторане «Панорама»", "Грузинская кухня, большие окна и сцена для праздников в Сертолово.", "hall", "Зал ресторана вечером у наклонных окон", "40% 50%") }}
+<section class="sec wrap two middle"><img src="{{ root }}img/sofa.webp" alt="Уголок с диванами и торшером" loading="lazy"><div><h2>Зал для ужина и для праздника</h2><p>Большие столы стоят у окон, а рядом есть уголок с мягкими диванами. Сцена с микрофоном и колонками работает на банкетах, кинопоказах и стендапах.</p><p>{{ gap("История ресторана: когда открылись, кто готовит, чем гордятся") }}</p></div></section>
+<section class="tint"><div class="sec wrap"><h2>Кто вас встретит</h2><div class="team">{% for who in ["Шеф-повар", "Управляющий", "Администратор зала", "Мангальщик"] %}<div><div class="slot">Фото: {{ who|lower }}</div><strong>{{ gap("имя") }}</strong><span class="muted">{{ who }}</span></div>{% endfor %}</div></div></section>
+{% endblock %}
