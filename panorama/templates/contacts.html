@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_ui.html" import gap, field, consent, map %}
+{% block head %}<script type="module" src="{{ root }}js/forms.js"></script>{% endblock %}
+{% block main %}
+<div class="wrap intro"><nav class="crumbs" aria-label="Вы здесь"><a href="{{ root }}">Главная</a> / Контакты</nav><h1>Бронь стола и контакты</h1><p class="lead">Оставьте заявку, и мы перезвоним, чтобы подтвердить стол.</p></div>
+<section class="sec wrap ask book"><form class="panel stack" id="bron" data-request novalidate><h2 class="h3">Забронировать стол</h2><div class="grid2">{{ field("k-name", "Имя", extra='autocomplete="name"') }}{{ field("k-tel", "Телефон", "tel", "+7", 'autocomplete="tel"') }}{{ field("k-date", "Дата", "date") }}{{ field("k-time", "Время", "time") }}{{ field("k-num", "Сколько гостей", "number", "2", 'min="1" inputmode="numeric"') }}</div>{{ consent(root) }}<p class="alert" role="alert" hidden></p><p role="status" data-sent hidden><strong>Заявка принята.</strong> Перезвоним и всё подтвердим. Это тестовая версия: в ресторан заявка не ушла.</p><button class="btn">Забронировать стол</button></form>
+<div><a class="bigtel" href="tel:{{ phone|replace(' ', '')|replace('-', '') }}">{{ phone }}</a><p><strong>Адрес</strong><br>Сертолово, {{ gap("улица и дом") }}</p><p><strong>Часы работы</strong><br>Будни: {{ gap("время") }}<br>Выходные: {{ gap("время") }}</p><p><strong>Мы в сетях</strong><br>ВКонтакте, Телеграм, Инстаграм*: {{ gap("ссылки") }}</p></div></section>
+<section class="tint"><div class="sec wrap"><h2>Как добраться</h2><div class="way-to">{{ map("Место для Яндекс Карты: точка ресторана", False) }}<div class="slot">Фото входа и парковки</div></div></div></section>
+{% endblock %}

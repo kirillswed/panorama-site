@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_ui.html" import gap, band %}
+{% block head %}<script type="module" src="{{ root }}js/events.js"></script>{% endblock %}
+{% block main %}
+{{ band(root, "Афиша", "Афиша: кино, футбол и стендап", "Смотрите матчи и фильмы на большом экране за ужином. Стол лучше забронировать заранее.", "snacks-wide", "Закуски к матчу: луковые кольца и соусы") }}
+<section class="sec wrap events"><div><div class="seg small" id="span"><label><input type="radio" name="span" value="week" checked><span>Неделя</span></label><label><input type="radio" name="span" value="month"><span>Месяц</span></label></div><ul class="shows">
+{% set shows = [("Кинопоказ", "название фильма"), ("Футбол на большом экране", "команды и турнир"), ("Стендап", "имена комиков")] %}
+{% for name, what in shows + shows %}
+<li{% if loop.index > 3 %} data-later hidden{% endif %}><span>{{ gap("дата, время") }}</span><span><strong>{{ name }}</strong><br>{{ gap(what) }}</span><a class="btn small line accent" href="{{ root }}kontakty/#bron">Забронировать стол</a></li>
+{% endfor %}</ul></div><img src="{{ root }}img/stage.webp" alt="Сцена ресторана с микрофоном" loading="lazy"></section>
+{% endblock %}
