@@ -15,21 +15,24 @@
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:image" content="{{ site_url }}img/share.jpg">
-<meta name="theme-color" content="{{ theme.color }}">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="{{ root }}img/icon.png">
 <link rel="apple-touch-icon" href="{{ root }}img/icon.png">
 <link rel="preload" href="{{ root }}fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ root }}fonts/piazzolla-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+{# Палитру ставим до отрисовки, чтобы страница не мигала прежними цветами. #}
+<script>try { document.documentElement.dataset.tone = localStorage.getItem('panorama-tone') ?? '1'; } catch { /* останется палитра 1 */ }</script>
 <link rel="stylesheet" href="{{ root }}css/fonts.css">
+<link rel="stylesheet" href="{{ root }}css/colors.css">
 <link rel="stylesheet" href="{{ root }}css/site.css">
-{% if theme.css %}<link rel="stylesheet" href="{{ root }}css/{{ theme.css }}">
-{% endif %}
+
 <script type="module" src="{{ root }}js/app.js"></script>
+<script type="module" src="{{ root }}js/tone.js"></script>
 {% block head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
 <a class="skip" href="#main">К содержанию</a>
-<p class="demo">Тестовая версия: заказы и заявки никуда не уходят, деньги не списываются.</p>
+<div class="demo"><details class="tones"><summary>Цвет: <span><b>1</b> из 5</span></summary><fieldset aria-label="Палитра сайта">{% for name in ["Красно-чёрная", "Молочная", "Сливочная", "Карамельная", "Кожаная"] %}<label><input type="radio" name="tone" value="{{ loop.index }}"{% if loop.first %} checked{% endif %}><span class="swatch" data-tone="{{ loop.index }}"></span>{{ loop.index }}. {{ name }}</label>{% endfor %}</fieldset></details><p>Тестовая версия: заказы не уходят, деньги не списываются.</p></div>
 <header class="head"><div class="wrap">
 <a class="logo" href="{{ root }}" aria-label="Панорама, на главную"><img src="{{ root }}img/logo.webp" alt="" width="80" height="84"></a>
 <nav id="nav" class="nav" aria-label="Основное меню">
