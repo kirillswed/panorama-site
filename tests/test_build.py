@@ -6,7 +6,7 @@ from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
-from panorama.build import PACKAGE, THEMES, build, rub
+from panorama.build import PACKAGE, build, rub
 from panorama.catalog import Discount, Dish, Promo, Section, _active, _check_offers, apply_discounts
 
 DISH = Dish("a", "А", 550, "300 г", False)
@@ -48,16 +48,21 @@ def luminance(color: str) -> float:
 
 
 class Contrast(unittest.TestCase):
-    def test_text_is_readable_in_both_themes(self) -> None:
-        css = {name: (PACKAGE / "static" / "css" / name).read_text(encoding="utf-8") for name in ("site.css", "theme-warm.css")}
-        base, warm = (dict(re.findall(r"--([\w-]+): (#[0-9A-F]{6})", text)) for text in css.values())
+    def test_text_is_readable_in_every_palette(self) -> None:
+        css = (PACKAGE / "static" / "css" / "colors.css").read_text(encoding="utf-8")
+        palettes = re.findall(r'data-tone="(\d)"\] \{(.*?)\}', css, re.S)
+        self.assertEqual([number for number, _ in palettes], ["1", "2", "3", "4", "5"])
         pairs = [(text, back) for text in ("ink", "muted", "red", "good") for back in ("paper", "tint", "field")]
         pairs += [("light", "dark"), ("light", "red"), ("glow", "dark"), ("ink", "light")]
-        for name, colors in (("red", base), ("warm", base | warm)):
+        names = set()
+        for number, block in palettes:
+            colors = dict(re.findall(r"--([\w-]+): (#[0-9A-F]{6})", block))
+            names.add(frozenset(colors))
             for text, back in pairs:
                 high, low = sorted((luminance(colors[text]), luminance(colors[back])), reverse=True)
-                with self.subTest(theme=name, text=text, back=back):
+                with self.subTest(palette=number, text=text, back=back):
                     self.assertGreaterEqual((high + 0.05) / (low + 0.05), 4.5)
+        self.assertEqual(len(names), 1, "в каждой палитре должен быть один и тот же набор цветов")
 
 
 class Links(HTMLParser):
@@ -77,15 +82,15 @@ class Site(unittest.TestCase):
     def test_links_titles_and_leftovers(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / "site"
-            build(out, "https://example.test/", date(2027, 1, 1), THEMES["warm"])
+            build(out, "https://example.test/", date(2027, 1, 1))
             pages = {}
             for path in out.rglob("*.html"):
                 parser = Links()
                 parser.feed(path.read_text(encoding="utf-8"))
                 pages[path.resolve()] = parser
-            self.assertEqual(len(pages), 12)
+            self.assertEqual(len(pages), 13)
             titles = [re.search(r"<title>(.+?)</title>", p.read_text(encoding="utf-8"))[1] for p in pages]
-            self.assertEqual(len(set(titles)), 12)
+            self.assertEqual(len(set(titles)), 13)
             for path, parser in pages.items():
                 self.assertNotIn("{{", path.read_text(encoding="utf-8"))
                 for link in parser.links:

@@ -1,13 +1,7 @@
-/* Красно-чёрный стиль «Панорамы». Единственный яркий приём: наклон 14°, как у окон зала. */
-/* Цвета. Тёплый вариант переопределяет их в theme-warm.css. */
-:root {
-  --paper: #FFFFFF; --field: #FFFFFF; --tint: #F3F1F1; --line: #D8D3D3; --land: #E9E5E5; --road: #FFFFFF;
-  --ink: #000000; --muted: #595353; --red: #8C1D2F; --good: #1B6B34;
-  --dark: #000000; --dark-line: #3A3A3A; --light: #FFFFFF; --glow: #FFFFFF; --rule: #8C1D2F;
-  --radius: 6px; --serif: Piazzolla, Georgia, serif; --sans: "Golos Text", Arial, sans-serif;
-}
+/* Стиль «Панорамы», цвета в colors.css. Единственный яркий приём: наклон 14°, как у окон зала. */
+:root { --strip: 48px; --radius: 6px; --serif: Piazzolla, Georgia, serif; --sans: "Golos Text", Arial, sans-serif }
 *, *::before, *::after { box-sizing: border-box }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--strip) }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.5 var(--sans); overflow-wrap: break-word }
 [hidden] { display: none !important }
 img, svg { display: block; max-width: 100% }
@@ -38,11 +32,22 @@ button:active, .btn:active { opacity: .7 }
 .muted, .note { color: var(--muted) }
 .note { font-size: 16px }
 .good { color: var(--good) }
-.gap { background: #F6E3A1; color: #4A3900; padding: 0 6px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone }
+.gap { background: var(--gap); color: #4A3900; padding: 0 6px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone }
 .sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .skip:focus { position: absolute; z-index: 9; left: 12px; top: 12px; background: var(--paper); padding: 10px 16px }
 .crumbs { font-size: 16px; color: var(--muted) }
-.demo { background: #F6E3A1; color: #4A3900; font-size: 15px; line-height: 1.35; text-align: center; padding: 7px 16px }
+.demo { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; height: var(--strip); padding: 0 12px; background: var(--gap); color: #4A3900; font-size: 15px; line-height: 1.25 }
+.demo > p { flex: 1; text-align: center }
+.tones { position: relative; flex: none }
+.tones summary { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1.5px solid #4A3900; border-radius: var(--radius); font-weight: 600; cursor: pointer; list-style: none; white-space: nowrap }
+.tones summary::-webkit-details-marker { display: none }
+.tones summary::after { content: ""; width: 8px; height: 8px; margin: -4px 2px 0; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg) }
+.tones[open] summary::after { margin-top: 4px; transform: rotate(225deg) }
+.swatch { display: flex; width: 48px; height: 28px; flex: none; border: 1px solid #4A3900; background: linear-gradient(105deg, var(--dark) 34%, var(--red) 34% 64%, var(--paper) 64%) }
+.tones fieldset { position: absolute; left: 0; top: calc(100% + 4px); width: 272px; padding: 6px; background: var(--field); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 8px 24px rgb(0 0 0 / .3); font-size: 16px }
+.tones label { white-space: nowrap; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 8px; cursor: pointer }
+.tones label:has(:checked) { background: var(--tint); font-weight: 600 }
+.tones input { width: 20px; height: 20px; margin: 0; accent-color: var(--red) }
 .alert { padding: 12px; background: #F9DEDC; color: #6B1410; border-radius: var(--radius); font-size: 16px }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 1.5px solid var(--red); border-radius: var(--radius); background: var(--red); color: var(--light); font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none }
@@ -142,7 +147,7 @@ button:active, .btn:active { opacity: .7 }
 .map .hole { fill: var(--road); stroke: none }
 .map .gap { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 4px 10px; font-size: 15px }
 
-.cats { position: sticky; top: 0; z-index: 3; margin-top: 24px; background: var(--paper); border-bottom: 1px solid var(--line) }
+.cats { position: sticky; top: var(--strip); z-index: 3; margin-top: 24px; background: var(--paper); border-bottom: 1px solid var(--line) }
 .cats .wrap { display: flex; flex-wrap: wrap; gap: 0 22px; padding-block: 8px }
 .cats a { display: inline-flex; align-items: center; min-height: 40px; font-size: 17px; font-weight: 500; text-underline-offset: 6px; text-decoration: none; white-space: nowrap }
 .cats a[aria-current] { color: var(--red); text-decoration: underline; text-decoration-thickness: 2px }
@@ -159,7 +164,7 @@ button:active, .btn:active { opacity: .7 }
 .dish h3 button { display: block; padding: 5px 0; border: 0; background: none; font: inherit; text-align: left }
 .dish p { font-size: 16px; line-height: 1.4; color: var(--muted) }
 .dish-buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px }
-.cart { position: sticky; top: 116px; max-height: calc(100vh - 132px); overflow-y: auto; display: flex; flex-direction: column; gap: 16px }
+.cart { position: sticky; top: calc(var(--strip) + 116px); max-height: calc(100vh - var(--strip) - 132px); overflow-y: auto; display: flex; flex-direction: column; gap: 16px }
 .item { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid var(--line) }
 .item-row, .extra, .sum { display: flex; align-items: center; justify-content: space-between; gap: 12px }
 .item .price { font-size: 18px }
@@ -202,7 +207,7 @@ div.way-body { flex-direction: column; gap: 14px; max-width: 540px }
 [data-pay=cash] .way:nth-child(1), [data-pay=door] .way:nth-child(2), [data-pay=site] .way:nth-child(3) { border-color: var(--red); background: var(--tint) }
 [data-pay=cash] [data-for=cash], [data-pay=door] [data-for=door], [data-pay=site] [data-for=site] { display: flex }
 [data-pay=door] p[data-for=door] { display: block }
-.testcard { padding: 10px 12px; background: #F6E3A1; color: #4A3900; font-size: 16px; border-radius: var(--radius) }
+.testcard { padding: 10px 12px; background: var(--gap); color: #4A3900; font-size: 16px; border-radius: var(--radius) }
 
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 24px }
 .facts > div { padding-top: 14px; border-top: 2px solid var(--rule) }
@@ -293,6 +298,7 @@ div.way-body { flex-direction: column; gap: 14px; max-width: 540px }
   .bar.has-cart .quick, .page-menu .bar:not(.has-cart) { display: none }
 }
 @media (max-width: 640px) {
+  .demo { font-size: 13px }
   .wrap { padding-inline: 16px }
   .sec, .first-dishes { padding-block: 44px }
   .stack-big { gap: 40px }
