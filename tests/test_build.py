@@ -6,7 +6,7 @@ from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
-from panorama.build import build, rub
+from panorama.build import PACKAGE, THEMES, build, rub
 from panorama.catalog import Discount, Dish, Promo, Section, _active, _check_offers, apply_discounts
 
 DISH = Dish("a", "А", 550, "300 г", False)
@@ -41,6 +41,25 @@ class Offers(unittest.TestCase):
         self.assertEqual(rub(1360), "1\u00a0360\u00a0₽")
 
 
+def luminance(color: str) -> float:
+    parts = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    r, g, b = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in parts]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+class Contrast(unittest.TestCase):
+    def test_text_is_readable_in_both_themes(self) -> None:
+        css = {name: (PACKAGE / "static" / "css" / name).read_text(encoding="utf-8") for name in ("site.css", "theme-warm.css")}
+        base, warm = (dict(re.findall(r"--([\w-]+): (#[0-9A-F]{6})", text)) for text in css.values())
+        pairs = [(text, back) for text in ("ink", "muted", "red", "good") for back in ("paper", "tint", "field")]
+        pairs += [("light", "dark"), ("light", "red"), ("glow", "dark"), ("ink", "light")]
+        for name, colors in (("red", base), ("warm", base | warm)):
+            for text, back in pairs:
+                high, low = sorted((luminance(colors[text]), luminance(colors[back])), reverse=True)
+                with self.subTest(theme=name, text=text, back=back):
+                    self.assertGreaterEqual((high + 0.05) / (low + 0.05), 4.5)
+
+
 class Links(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
@@ -58,7 +77,7 @@ class Site(unittest.TestCase):
     def test_links_titles_and_leftovers(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / "site"
-            build(out, "https://example.test/", date(2027, 1, 1))
+            build(out, "https://example.test/", date(2027, 1, 1), THEMES["warm"])
             pages = {}
             for path in out.rglob("*.html"):
                 parser = Links()
