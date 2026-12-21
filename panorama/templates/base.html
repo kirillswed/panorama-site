@@ -15,13 +15,15 @@
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:image" content="{{ site_url }}img/share.jpg">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="{{ theme.color }}">
 <link rel="icon" href="{{ root }}img/icon.png">
 <link rel="apple-touch-icon" href="{{ root }}img/icon.png">
 <link rel="preload" href="{{ root }}fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ root }}fonts/piazzolla-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ root }}css/fonts.css">
 <link rel="stylesheet" href="{{ root }}css/site.css">
+{% if theme.css %}<link rel="stylesheet" href="{{ root }}css/{{ theme.css }}">
+{% endif %}
 <script type="module" src="{{ root }}js/app.js"></script>
 {% block head %}{% endblock %}
 </head>

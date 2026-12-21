@@ -1,6 +1,9 @@
 # Сайт ресторана «Панорама»
 
-Тестовая версия: https://kirillswed.github.io/panorama-site/
+Тестовая версия, два варианта цветов:
+
+- красно-чёрный: https://kirillswed.github.io/panorama-site/
+- тёплый: https://kirillswed.github.io/panorama-site/teplyy/
 
 Статический сайт: Python и Jinja2 собирают страницы из шаблонов и JSON, в браузере работает обычный JavaScript без фреймворков. Заказы и заявки пока никуда не отправляются.
 
@@ -16,6 +19,12 @@ node tests/serve.js
 
 Сайт откроется на http://127.0.0.1:8123/. После правок снова запустите `python -m panorama`.
 
+Тёплый вариант собирается второй командой, строго после первой, потому что та очищает `dist`:
+
+```powershell
+.venv\Scripts\python -m panorama --theme warm --out dist/teplyy --url http://127.0.0.1:8123/teplyy/
+```
+
 ## Где что менять
 
 | Что | Файл |
@@ -25,6 +34,7 @@ node tests/serve.js
 | Фото блюд, WebP 800×600, имя файла равно `id` блюда | `panorama/static/img/menu/` |
 | Тексты страниц | `panorama/templates/` |
 | Стили | `panorama/static/css/site.css` |
+| Цвета тёплого варианта | `panorama/static/css/theme-warm.css` |
 
 Жёлтым на сайте отмечены данные, которых ещё нет от ресторана (в шаблонах это `gap(...)`).
 
