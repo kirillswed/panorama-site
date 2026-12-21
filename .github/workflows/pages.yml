@@ -1,0 +1,51 @@
+name: Сайт
+
+on:
+  push:
+    branches: [main]
+  # Каждую ночь в 00:05 по Москве, чтобы скидки и промокоды начинались и заканчивались в срок.
+  schedule:
+    - cron: "5 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest tests/test_build.py
+      - run: node --test tests/unit.test.js
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: python -m panorama --url "$SITE_URL/"
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_ui.html" import gap, map, price %}
+{% block head %}
+<script type="module" src="{{ root }}js/home.js"></script>
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "Restaurant", "name": "Панорама", "servesCuisine": "Грузинская", "telephone": phone, "url": site_url, "image": site_url ~ "img/share.jpg", "menu": site_url ~ "menu/", "address": {"@type": "PostalAddress", "addressLocality": "Сертолово", "addressCountry": "RU"}}|tojson }}</script>
+{% endblock %}
+{% block main %}
+{% set first = ["harcho", "hinkali", "hachapuri-po-adzharski", "shashlyk-iz-svinoy-shei", "chahohbili-iz-kuritsy"] %}
+<section class="cut tall"><img src="{{ root }}img/hall.webp" alt="Зал ресторана «Панорама» вечером: столы под белыми скатертями у наклонных окон" fetchpriority="high" style="object-position: 40% 50%"><div class="wrap"><div class="cut-text"><h1>Ресторан грузинской кухни «Панорама» в Сертолово</h1><p class="lead">Хинкали, хачапури и шашлык на углях. Можно прийти к нам или заказать домой.</p><div class="row"><a class="btn white" href="{{ root }}menu/">Заказать доставку</a><a class="btn line white" href="{{ root }}kontakty/#bron">Забронировать стол</a></div></div></div></section>
+{% if discounts %}
+<section class="promo"><div class="wrap"><p><strong>Акция:</strong> {{ discounts[0].title }} {{ gap("пример") }}</p><a href="{{ root }}akcii/">Все акции и промокоды</a></div></section>
+{% endif %}
+<nav class="panes" aria-label="Что вы хотите посмотреть">
+<a class="pane" href="{{ root }}menu/"><img src="{{ root }}img/khinkali-wide.webp" alt="" loading="lazy"><span><strong>Меню ресторана</strong><span>{{ dishes|length }} блюда с ценами</span></span></a>
+<a class="pane" href="{{ root }}bankety/"><img src="{{ root }}img/stage.webp" alt="" loading="lazy"><span><strong>Банкетное меню</strong><span>Свадьбы, юбилеи, корпоративы</span></span></a>
+<a class="pane red" href="{{ root }}dostavka/"><img src="{{ root }}img/adjaruli-wide.webp" alt="" loading="lazy"><span><strong>Меню доставки</strong><span>Привезём домой</span></span></a>
+</nav>
+<section class="sec wrap first-dishes">
+<div class="showcase">{% for id in first %}{% set d = dishes[id] %}<figure id="first-{{ id }}"{% if not loop.first %} hidden{% endif %}><img src="{{ root }}img/menu/{{ id }}.webp" alt="{{ d.name }}" loading="lazy"><figcaption><strong>{{ d.weight }}</strong>{% if d.description %}. {{ d.description }}{% endif %}</figcaption></figure>{% endfor %}</div>
+<div class="picker"><h2>С чего начать знакомство</h2><div>{% for id in first %}<button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="first-{{ id }}"><span>{{ dishes[id].name }}</span>{{ price(dishes[id]) }}</button>{% endfor %}</div><a class="btn" href="{{ root }}menu/">Открыть меню</a></div>
+</section>
+<section class="week"><img src="{{ root }}img/stage.webp" alt="Сцена ресторана: золотая стена, микрофон и колонки" loading="lazy"><div><h2>Афиша на неделю</h2><ul>
+{% for name, what in [("Кинопоказ", "название фильма"), ("Футбол на большом экране", "команды"), ("Стендап", "имена комиков")] %}
+<li><span>{{ gap("дата, время") }}</span><span><strong>{{ name }}</strong><br>{{ gap(what) }}</span></li>
+{% endfor %}
+</ul><a class="btn line white" href="{{ root }}afisha/">Вся афиша</a></div></section>
+<section class="sec wrap find"><div><h2>Как нас найти</h2><p>Сертолово, {{ gap("улица и дом") }}<br>Открыто {{ gap("часы работы") }}<br>Парковка: {{ gap("где поставить машину") }}</p><p>Рейтинг и отзывы: {{ gap("виджет Яндекс Карт") }}</p><a class="btn line" href="{{ root }}kontakty/">Построить маршрут</a></div>{{ map("Место для Яндекс Карты: точка ресторана", False) }}</section>
+{% endblock %}

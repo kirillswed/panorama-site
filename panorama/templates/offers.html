@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_ui.html" import gap, band, buy, price %}
+{% block head %}<script type="module" src="{{ root }}js/offers.js"></script>{% endblock %}
+{% block main %}
+{{ band(root, "Акции", "Акции и промокоды", "Скидки на блюда уже учтены в ценах. Промокод введите при оформлении заказа.", "meat-wide", "Шашлык и овощи на углях") }}
+<section class="sec wrap stack-big">
+{% for offer in discounts %}
+<div><h2>{{ offer.title }}</h2><p>{% if offer.ends %}До {{ offer.ends.strftime("%d.%m.%Y") }}{% else %}Срок: {{ gap("даты назначит ресторан") }}{% endif %}</p>
+<div class="offer-dishes">{% for s in menu %}{% for d in s.dishes if d.id in offer.dishes or s.id in offer.sections %}
+<article class="card">{% if d.photo %}<img src="{{ root }}img/menu/{{ d.id }}.webp" alt="{{ d.name }}" loading="lazy">{% endif %}<h3>{{ d.name }}</h3><div class="dish-buy">{{ price(d) }}{{ buy(d.id) }}</div></article>
+{% endfor %}{% endfor %}</div></div>
+{% else %}<p class="lead">Сейчас скидок на блюда нет.</p>{% endfor %}
+</section>
+{% if promos %}
+<section class="tint"><div class="sec wrap"><h2>Промокоды</h2><ul class="codes">{% for p in promos %}<li><span><strong>{% if p.kind == "percent" %}Скидка {{ p.value }}% на заказ{% elif p.kind == "amount" %}Скидка {{ p.value|rub }} на заказ{% else %}Бесплатная доставка{% endif %}</strong><br>Заказ от {{ p.min_sum|rub }}{% if p.ends %}, до {{ p.ends.strftime("%d.%m.%Y") }}{% endif %}</span><code>{{ p.code }}</code><button type="button" class="btn small line accent" data-promo="{{ p.code }}">Применить</button></li>{% endfor %}</ul>
+<h3>Как действуют промокоды</h3><ul class="rules"><li>На один заказ действует один промокод.</li><li>Скидки не складываются: промокод снижает цену только у блюд без скидки.</li><li>Промокод на доставку не действует при самовывозе.</li></ul><p>{{ gap("Размер скидок и коды приведены для примера, их утверждает ресторан") }}</p></div></section>
+{% endif %}
+{% endblock %}
